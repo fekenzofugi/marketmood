@@ -5,7 +5,7 @@ import Footer from "../components/Footer"
 
 // Atualize esta data sempre que o texto mudar.
 const ULTIMA_ATUALIZACAO = "4 de dezembro de 2026"
-const SAC = "+55 11 97643-7050"
+const SAC = "+55 19 99907-7309"
 const CNPJ = "38.037.290/0001-10"
 
 const PoliticaPrivacidade = () => {
@@ -103,7 +103,7 @@ const PoliticaPrivacidade = () => {
           <h2>7. Como falar com a gente</h2>
           <p>
             Para dúvidas sobre esta política ou para exercer seus direitos, fale com o nosso SAC pelo
-            telefone <a href="tel:+5511976437050">{SAC}</a>. Este é o nosso canal de atendimento
+            telefone <a href="tel:+5519999077309">{SAC}</a>. Este é o nosso canal de atendimento
             ao titular de dados.
           </p>
         </section>

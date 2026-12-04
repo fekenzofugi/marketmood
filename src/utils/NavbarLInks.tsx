@@ -9,6 +9,9 @@ const links = [
     {
         text: "Canais de Venda",
     },
+    {
+        text: "Contato",
+    },
 
 ];
 

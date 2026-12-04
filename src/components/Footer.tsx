@@ -34,7 +34,7 @@ const Footer = () => {
         <LinksSection>
           <h4>Menu</h4>
           <a href="/#sobre nós">Sobre Nós</a>
-          <a href="tel:+5511976437050">Fale Conosco (SAC): +55 11 97643-7050</a>
+          <a href="tel:+5519999077309">Fale Conosco (SAC): +55 19 99907-7309</a>
           <a href="/politica-de-privacidade/">Política de Privacidade</a>
         </LinksSection>
       </FooterContent>

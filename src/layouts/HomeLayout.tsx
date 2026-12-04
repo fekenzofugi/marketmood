@@ -6,6 +6,7 @@ import MarcasParceiras from "../components/MarcasParceiras"
 import BannersDestaque from "../components/BannersDestaque"
 import CanaisDeVenda from "../components/CanaisDeVenda"
 import PerguntasFrequentes from "../components/PerguntasFrequentes"
+import Contato from "../components/Contato"
 import Footer from "../components/Footer"
 
 const HomeLayout = () => {
@@ -13,11 +14,12 @@ const HomeLayout = () => {
     <Wrapper>
         <Navbar />
         <PrimaryBanner />
-        <About />
         <MarcasParceiras />
         <BannersDestaque />
         <CanaisDeVenda />
+        <About />
         <PerguntasFrequentes />
+        <Contato />
         <Footer />
     </Wrapper>
   )
