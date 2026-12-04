@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import links from '../utils/NavbarLInks';
-import logo from '../assets/logo3_transp.png';
+import logo from '../assets/logo.png';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -43,7 +43,7 @@ const Navbar = () => {
                     {links.map((link, index) => (
                         <NavLink 
                             key={index} 
-                            href={`#${link.text.toLowerCase()}`}
+                            href={`/#${link.text.toLowerCase()}`}
                             onClick={() => setIsOpen(false)}
                         >
                             {link.text}
@@ -65,8 +65,9 @@ const Wrapper = styled.nav`
     top: 0;
     left: 0;
     z-index: 1000;
-    background: rgba(16, 42, 67, 0.95); 
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: #ffffff;
+    border-bottom: 1px solid var(--grey-200);
+    box-shadow: var(--shadow-1);
     
     @media (min-width: 769px) {
         backdrop-filter: blur(12px); 
@@ -114,7 +115,7 @@ const MenuButton = styled.button<{ isOpen: boolean }>`
     div {
         width: 30px;
         height: 3px;
-        background: #f59e0b;
+        background: var(--primary-500);
         border-radius: 10px;
         transition: all 0.3s ease-in-out;
         transform-origin: center;
@@ -147,7 +148,7 @@ const LinksContainer = styled.div<{ isOpen: boolean }>`
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        background: #102a43; /* Cor sólida para evitar vazamento visual */
+        background: #ffffff; /* Cor sólida para evitar vazamento visual */
         position: fixed;
         top: 0;
         right: 0;
@@ -167,13 +168,13 @@ const Logo = styled.a`
     align-items: center;
     
     img {
-        height: 5rem;
+        height: 64px; /* cabe na navbar de 70px (logo tem fundo branco) */
         transition: transform 0.3s ease;
     }
 `;
 
 const NavLink = styled.a`
-    color: #ffffff; 
+    color: var(--primary-500);
     text-decoration: none;
     font-size: 0.85rem; 
     font-weight: 700;
@@ -182,7 +183,7 @@ const NavLink = styled.a`
     transition: color 0.3s ease;
 
     &:hover {
-        color: #f59e0b;
+        color: var(--secondary-700);
     }
 
     @media (max-width: 768px) {

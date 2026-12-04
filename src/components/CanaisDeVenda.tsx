@@ -1,10 +1,11 @@
 import React from 'react';
 import styled from 'styled-components';
+import mercadoLivreLogo from '../assets/mercado_livre.jpg';
 import { FaArrowRight } from "react-icons/fa"; // npm install react-icons
 
 const channel = {
   name: 'Mercado Livre',
-  logo: 'https://framerusercontent.com/images/W5K7U0daQqj0XZYIucnF5tga84M.jpg?width=1080&height=1080',
+  logo: mercadoLivreLogo,
   description: 'Principal marketplace da América Latina. Encontre nossa curadoria exclusiva em nossa loja oficial.',
 };
 
@@ -93,7 +94,7 @@ const CardsContainer = styled.div`
 `;
 
 const SalesCard = styled.div`
-  background: #18181b; /* Cinza Grafite Premium (semelhante à imagem mas para root) */
+  background: var(--primary-500); /* Preto da marca */
   border-radius: 12px; /* Bordas arredondadas suaves */
   width: 380px; /* Largura ideal para um cartão de destaque */
   overflow: hidden; /* Garante que a imagem e conteúdo não vazem */
@@ -155,7 +156,7 @@ const ActionButton = styled.a`
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--secondary-500); /* Amarelo Accent */
+  color: var(--secondary-500); /* Azul Accent */
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;

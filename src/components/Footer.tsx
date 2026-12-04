@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { FaInstagram, FaShoppingBag } from "react-icons/fa"; // npm install react-icons
-import logo from '../assets/logo3_transp_white.png';
+import logo from '../assets/logo.png';
 
 const Footer = () => {
   return (
@@ -33,8 +33,9 @@ const Footer = () => {
         {/* Coluna 3: Institucional Simples */}
         <LinksSection>
           <h4>Menu</h4>
-          <a href="#sobre nós">Sobre Nós</a>
-          <a href="https://wa.me/5511941824823?text=Bem%20vindo%20a%Market%20Mood">Fale Conosco</a>
+          <a href="/#sobre nós">Sobre Nós</a>
+          <a href="tel:+5511976437050">Fale Conosco (SAC): +55 11 97643-7050</a>
+          <a href="/politica-de-privacidade/">Política de Privacidade</a>
         </LinksSection>
       </FooterContent>
 
@@ -52,7 +53,7 @@ const Footer = () => {
 
 const Wrapper = styled.footer`
   width: 100%;
-  background: var(--grey-50);
+  background: #ffffff;
   color: var(--grey-800);
   padding: 5rem 2rem 2rem 2rem;
   border-top: 1px solid var(--grey-200);
@@ -138,7 +139,7 @@ const ActionSection = styled.div`
     }
 
     &:hover {
-      color: var(--secondary-500);
+      color: var(--secondary-700);
       transform: translateX(5px);
     }
 

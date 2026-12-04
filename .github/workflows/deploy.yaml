@@ -6,6 +6,11 @@ on:
       - main
   workflow_dispatch:
 
+# Organizações novas no GitHub dão ao GITHUB_TOKEN só leitura por padrão;
+# o deploy precisa de escrita para publicar no branch gh-pages.
+permissions:
+  contents: write
+
 jobs:
   build-deploy:
     runs-on: ubuntu-24.04

@@ -1,21 +1,31 @@
 import React from 'react';
 import styled, { keyframes } from 'styled-components';
+import joma from '../assets/brands/joma.png';
+import newBalance from '../assets/brands/newbalance.svg';
+import umbro from '../assets/brands/umbro.svg';
+import acp from '../assets/brands/acp.png';
+import dass from '../assets/brands/dass.png';
+import leonora from '../assets/brands/leonora.png';
+import olympikus from '../assets/brands/olympikus.png';
+import vulcabras from '../assets/brands/vulcabras.png';
 
 interface Partner {
   name: string;
-  logo: string;
+  logo?: string;
 }
 
+// Logos hospedados no próprio site. DAC sem arquivo (o site da marca bloqueia o download):
+// aparece em texto até receber o logo oficial.
 const partners: Partner[] = [
-  { name: 'Joma', logo: 'https://images.seeklogo.com/logo-png/35/2/joma-logo-png_seeklogo-350643.png'},
-  { name: 'New Balance', logo: 'https://www.logo.wine/a/logo/New_Balance/New_Balance-Logo.wine.svg'},
-  { name: 'Umbro', logo: 'https://upload.wikimedia.org/wikipedia/commons/2/22/Umbro_logo_%28current%29.svg'},
-  { name: 'Dac', logo: 'https://dac.com.br/wp-content/uploads/2021/01/cropped-Logo-DAC_Sem-Circulo.png'},
-  { name: 'ACP', logo: 'https://static.wixstatic.com/media/d06998_f68892c9671f4f83b5eb6520151c025e~mv2.png/v1/fill/w_187,h_77,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo-ACP.png'},
-  { name: 'Dass', logo: 'https://sportsjob.com.br/wp-content/uploads/wp-jobhunt-users/grupo-dass.png'},
-  { name: 'Leonora', logo: 'https://www.grupoleonora.com.br/wp-content/uploads/2025/08/logo-leonora.png'},
-  { name: 'Olympikus', logo: 'https://uppo-prod-v2.imgix.net/vendors/mltutuEMHsKJu3hFO3gspRrYu01uWCTQ6Mo6ajW2.png'},
-  { name: 'Vulcabras', logo: 'https://cdn-sites-assets.mziq.com/wp-content/themes/mziq_vulcabras_ri/img/logo-new.png'},
+  { name: 'Joma', logo: joma },
+  { name: 'New Balance', logo: newBalance },
+  { name: 'Umbro', logo: umbro },
+  { name: 'Dac' },
+  { name: 'ACP', logo: acp },
+  { name: 'Dass', logo: dass },
+  { name: 'Leonora', logo: leonora },
+  { name: 'Olympikus', logo: olympikus },
+  { name: 'Vulcabras', logo: vulcabras },
 ];
 
 const PartnerTicker: React.FC = () => {
@@ -36,7 +46,11 @@ const PartnerTicker: React.FC = () => {
         <TickerTrack>
           {infinitePartners.map((partner, index) => (
             <LogoCard key={index}>
-              <img src={partner.logo} alt={partner.name} title={partner.name} />
+              {partner.logo ? (
+                <img src={partner.logo} alt={partner.name} title={partner.name} />
+              ) : (
+                <span className="wordmark" title={partner.name}>{partner.name.toUpperCase()}</span>
+              )}
             </LogoCard>
           ))}
         </TickerTrack>
@@ -68,7 +82,7 @@ const Section = styled.section`
 
     h2 {
       font-size: clamp(1.8rem, 5vw, 2.8rem);
-      color: #102a43;
+      color: var(--primary-500);
       text-transform: uppercase;
       letter-spacing: 3px;
       margin-bottom: 1rem;
@@ -78,12 +92,12 @@ const Section = styled.section`
     .underline {
       width: 80px;
       height: 6px;
-      background: #f59e0b;
+      background: var(--secondary-500);
       margin: 0 auto 2rem auto;
     }
 
     p {
-      color: #334e68;
+      color: var(--grey-700);
       line-height: 1.6;
       font-size: 1.2rem;
       font-weight: 500;
@@ -147,6 +161,14 @@ const LogoCard = styled.div`
       opacity: 1;
       transform: scale(1.1);
     }
+  }
+
+  .wordmark {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #4b5563;
+    opacity: 0.8;
   }
 `;
 

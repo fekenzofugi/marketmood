@@ -1,29 +1,29 @@
 import React, { useState, useEffect } from 'react';
-import styled, { keyframes } from 'styled-components';
+import styled from 'styled-components';
+import full01 from '../assets/full_01.jpg';
+import full02 from '../assets/full_02.jpg';
+import full03 from '../assets/full_03.jpg';
+import full04 from '../assets/full_04_b.jpg';
+import mobile01 from '../assets/mobile_01.jpg';
+import mobile02 from '../assets/mobile_02.jpg';
+import mobile03 from '../assets/mobile_03.jpg';
+import mobile04 from '../assets/mobile_04_b.jpg';
 
-// 1. Definição dos Dados (Imagens do seu Carrossel)
+// 1. Banners oficiais (desktop 1920x640 e mobile 600x800)
 interface SlideItem {
     id: number;
-    image: string;
+    desktop: string;
+    mobile: string;
     alt: string;
 }
 
+const STORE_URL = 'https://www.mercadolivre.com.br/pagina/marketmood?item_id=MLB4128716608&category_id=MLB270875&seller_id=625549907&client=recoview-selleritems&recos_listing=true#origin=upp&component=sellerData&typeSeller=eshop';
+
 const slidesData: SlideItem[] = [
-    {
-        id: 1,
-        image: 'https://img.freepik.com/fotos-gratis/armazenamento-e-inventario-de-armazem_23-2152001549.jpg?semt=ais_hybrid&w=1600&q=80',
-        alt: 'MarketMood - Qualidade e Estilo',
-    },
-    {
-        id: 2,
-        image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop",
-        alt: 'Nova Coleção MarketMood',
-    },
-    {
-        id: 3,
-        image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=2070&auto=format&fit=crop",
-        alt: 'Experiência de Compra MarketMood',
-    },
+    { id: 1, desktop: full01, mobile: mobile01, alt: 'Bola de Vôlei V Mood 200 Soft Max' },
+    { id: 2, desktop: full02, mobile: mobile02, alt: 'Tênis Infantil Kidy Usefull College' },
+    { id: 3, desktop: full03, mobile: mobile03, alt: 'Linha de produtos New Balance' },
+    { id: 4, desktop: full04, mobile: mobile04, alt: 'Chuteira Futsal Umbro Pro 5 Bump Edição Especial' },
 ];
 
 const PrimaryBanner: React.FC = () => {
@@ -38,41 +38,37 @@ const PrimaryBanner: React.FC = () => {
 
     return (
         <Wrapper>
-            <ZoomContainer>
-                {slidesData.map((slide, index) => (
-                    <SlidePane key={slide.id} active={index === currentSlide}>
-                        <div className="overlay" />
-                        <img 
-                            src={slide.image} 
-                            alt={slide.alt} 
-                            className="carousel-image"
-                        />
-                    </SlidePane>
-                ))}
-            </ZoomContainer>
-
-            <Content>
-                <h1>Market Mood</h1>
-                <div className="title-underline"></div>
-                <p>Curadoria exclusiva e as melhores ofertas em nossa loja oficial no Mercado Livre.</p>
-                
-                {/* BOTÃO ATUALIZADO COM O LINK */}
-                <a 
-                    href="https://www.mercadolivre.com.br/pagina/marketmood?item_id=MLB4128716608&category_id=MLB270875&seller_id=625549907&client=recoview-selleritems&recos_listing=true#origin=upp&component=sellerData&typeSeller=eshop" 
-                    className="btn"
-                    target="_blank" 
+            <Slides>
+            {slidesData.map((slide, index) => (
+                <SlidePane
+                    key={slide.id}
+                    active={index === currentSlide}
+                    href={STORE_URL}
+                    target="_blank"
                     rel="noopener noreferrer"
+                    aria-hidden={index !== currentSlide}
+                    tabIndex={index === currentSlide ? 0 : -1}
                 >
-                    Ver Loja Oficial
-                </a>
-            </Content>
+                    <picture>
+                        <source media="(max-width: 768px)" srcSet={slide.mobile} />
+                        <img
+                            src={slide.desktop}
+                            alt={slide.alt}
+                            className="carousel-image"
+                            loading={index === 0 ? 'eager' : 'lazy'}
+                        />
+                    </picture>
+                </SlidePane>
+            ))}
+            </Slides>
 
             <Pagination>
                 {slidesData.map((_, index) => (
                     <Bullet 
                         key={index} 
                         active={index === currentSlide} 
-                        onClick={() => setCurrentSlide(index)} 
+                        onClick={() => setCurrentSlide(index)}
+                        aria-label={`Ver banner ${index + 1}`}
                     />
                 ))}
             </Pagination>
@@ -82,118 +78,63 @@ const PrimaryBanner: React.FC = () => {
 
 // --- ESTILOS ---
 
-const continuousZoom = keyframes`
-  from { transform: scale(1); }
-  to { transform: scale(1.1); }
-`;
-
 const Wrapper = styled.section`
     width: 100%;
-    height: 100vh;
+    margin-top: 70px; /* altura da navbar fixa */
     position: relative;
     overflow: hidden;
-    background: #000;
+    background: var(--primary-500);
 `;
 
-const ZoomContainer = styled.div`
+const Slides = styled.div`
+    position: relative;
     width: 100%;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    animation: ${continuousZoom} 20s linear infinite alternate; 
+    aspect-ratio: 1920 / 640;
+
+    @media (max-width: 768px) {
+        aspect-ratio: 600 / 800;
+    }
 `;
 
-const SlidePane = styled.div<{ active: boolean }>`
+const SlidePane = styled.a<{ active: boolean }>`
     position: absolute;
     inset: 0;
+    display: block;
     opacity: ${props => (props.active ? 1 : 0)};
     z-index: ${props => (props.active ? 1 : 0)};
+    pointer-events: ${props => (props.active ? 'auto' : 'none')};
     transition: opacity 1.5s ease-in-out;
 
-    .overlay {
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        background-image: linear-gradient(
-            rgba(16, 42, 67, 0.4), 
-            rgba(16, 42, 67, 0.2)
-        );
+    picture {
+        display: block;
+        width: 100%;
+        height: 100%;
     }
 
     .carousel-image {
         width: 100%;
         height: 100%;
         object-fit: cover;
-    }
-`;
-
-const Content = styled.div`
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 10;
-    text-align: center;
-    width: 100%;
-    max-width: 1200px;
-    padding: 0 2rem;
-
-    h1 {
-        font-size: clamp(2.5rem, 8vw, 5rem);
-        color: #fff;
-        text-transform: uppercase;
-        letter-spacing: 4px;
-        margin-bottom: 0.5rem;
-        font-weight: 800;
-    }
-
-    .title-underline {
-        margin: 0 auto 2.5rem;
-        width: 80px;
-        height: 6px;
-        background: #f59e0b;
-    }
-
-    p {
-        font-size: clamp(1rem, 2vw, 1.2rem);
-        color: #fff;
-        max-width: 600px;
-        margin: 0 auto 3rem;
-        font-weight: 500;
-        line-height: 1.6;
-    }
-
-    /* ESTILO DO LINK COM APARÊNCIA DE BOTÃO */
-    .btn {
-        display: inline-block;
-        text-decoration: none;
-        padding: 1.2rem 3.5rem;
-        font-size: 0.9rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        background: #f59e0b;
-        color: #102a43;
-        border-radius: 4px;
-        transition: 0.3s ease;
-        
-        &:hover {
-            background: #fff;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-        }
+        display: block;
     }
 `;
 
 const Pagination = styled.div`
     position: absolute;
-    bottom: 40px;
+    bottom: clamp(10px, 2.5vw, 40px);
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     gap: 12px;
     z-index: 20;
+
+    /* No celular os banners têm o botão embaixo: bolinhas ficam numa faixa abaixo */
+    @media (max-width: 768px) {
+        position: static;
+        transform: none;
+        justify-content: center;
+        padding: 14px 0;
+    }
 `;
 
 const Bullet = styled.button<{ active: boolean }>`
@@ -201,7 +142,7 @@ const Bullet = styled.button<{ active: boolean }>`
     height: 10px;
     border-radius: 5px;
     border: none;
-    background: ${props => (props.active ? '#f59e0b' : 'rgba(255,255,255,0.4)')};
+    background: ${props => (props.active ? 'var(--secondary-500)' : 'rgba(255,255,255,0.5)')};
     cursor: pointer;
     transition: all 0.4s ease;
 `;

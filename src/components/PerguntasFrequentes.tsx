@@ -15,14 +15,6 @@ const faqData: FAQItem[] = [
   {
     pergunta: "Quais os benefícios de trabalhar com nossas marcas?",
     resposta: "Oferecemos acesso a um catálogo exclusivo de marcas líderes, materiais de marketing PDV, treinamento de produto e condições comerciais diferenciadas."
-  },
-  {
-    pergunta: "Existe um pedido mínimo inicial?",
-    resposta: "Sim, os valores variam de acordo com a categoria e marca escolhida. Esse alinhamento é feito de forma personalizada durante a primeira reunião comercial."
-  },
-  {
-    pergunta: "Como funciona a logística de entrega?",
-    resposta: "Possuímos uma rede logística eficiente que atende todo o território nacional, com prazos otimizados e rastreamento em tempo real do seu pedido."
   }
 ];
 
@@ -81,7 +73,7 @@ const Section = styled.section`
 
     h2 {
       font-size: clamp(1.8rem, 5vw, 2.8rem);
-      color: #102a43; /* Azul escuro idêntico */
+      color: var(--primary-500);
       text-transform: uppercase;
       letter-spacing: 3px;
       margin-bottom: 1rem;
@@ -91,12 +83,12 @@ const Section = styled.section`
     .underline {
       width: 80px;
       height: 6px;
-      background: #f59e0b; /* Amarelo/Laranja idêntico */
+      background: var(--secondary-500);
       margin: 0 auto 2rem auto;
     }
 
     p {
-      color: #334e68;
+      color: var(--grey-700);
       line-height: 1.6;
       font-size: 1.2rem;
       font-weight: 500;
@@ -114,13 +106,13 @@ const AccordionContainer = styled.div`
 `;
 
 const AccordionItem = styled.div<{ isOpen: boolean }>`
-  background: #f0f4f8; /* Um cinza muito claro para destacar levemente do fundo branco */
+  background: var(--grey-100); /* Um cinza muito claro para destacar levemente do fundo branco */
   border-radius: 8px;
-  border: 1px solid ${props => props.isOpen ? '#f59e0b' : '#e4e7eb'};
+  border: 1px solid ${props => props.isOpen ? 'var(--secondary-500)' : 'var(--grey-200)'};
   transition: all 0.3s ease;
 
   &:hover {
-    border-color: #f59e0b;
+    border-color: var(--secondary-500);
     transform: translateY(-2px);
   }
 `;
@@ -133,13 +125,13 @@ const AccordionHeader = styled.div`
   cursor: pointer;
 
   span {
-    color: #102a43;
+    color: var(--primary-500);
     font-size: 1.1rem;
     font-weight: 700;
   }
 
   .icon-wrapper {
-    color: #f59e0b; /* Ícone na cor do underline */
+    color: var(--secondary-500); /* Ícone na cor do underline */
     display: flex;
     align-items: center;
   }
@@ -152,7 +144,7 @@ const AccordionContent = styled.div<{ isOpen: boolean }>`
   
   .content-inner {
     padding: 0 2rem 1.5rem 2rem;
-    color: #486581;
+    color: var(--grey-600);
     line-height: 1.7;
     font-size: 1.05rem;
     font-weight: 400;

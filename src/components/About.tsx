@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import armazem from '../assets/sobre_armazem.jpg';
 
 const About = () => {
     return (
@@ -25,7 +26,7 @@ const About = () => {
                     {/* Imagem embaixo no Mobile */}
                     <div className="image-container">
                         <img 
-                            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop" 
+                            src={armazem} 
                             alt="Distribuição MarketMood" 
                         />
                     </div>

@@ -1,7 +1,5 @@
 /* ============= GLOBAL CSS - MARKETMOOD EDITION =============== */
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Cabin:wght@700&family=Parisienne&display=swap');
 
 *,
 ::after,
@@ -20,45 +18,45 @@ html {
   -webkit-tap-highlight-color: transparent;
   --scroll: 0;
 
-  /* MARKETMOOD PALETTE - Credibilidade e Logística */
-  
-  /* Azul Marinho Profundo (Autoridade e Confiança) */
-  --primary-50: #f0f4f8;
-  --primary-100: #d9e2ec;
-  --primary-200: #bcccdc;
-  --primary-300: #9fb3c8;
-  --primary-400: #829ab1;
-  --primary-500: #102a43; /* Cor Principal */
-  --primary-600: #243b53;
-  --primary-700: #334e68;
-  --primary-800: #486581;
-  --primary-900: #627d98;
+  /* MARKETMOOD PALETTE - Preto + Azul (cores da logo) */
 
-  /* Amarelo/Âmbar (Energia, Alerta e Logística) */
-  --secondary-100: #fffbe6;
-  --secondary-200: #fff3bf;
-  --secondary-300: #ffe066;
-  --secondary-400: #fab005;
-  --secondary-500: #f59e0b; /* Accent Color */
-  --secondary-600: #d97706;
-  --secondary-700: #b45309;
-  --secondary-800: #92400e;
-  --secondary-900: #78350f;
+  /* Preto (Cor Principal) */
+  --primary-50: #f5f5f5;
+  --primary-100: #e5e5e5;
+  --primary-200: #d4d4d4;
+  --primary-300: #a3a3a3;
+  --primary-400: #737373;
+  --primary-500: #0a0a0a; /* Cor Principal */
+  --primary-600: #171717;
+  --primary-700: #262626;
+  --primary-800: #404040;
+  --primary-900: #525252;
 
-  /* Grey Scale - Slate/Zinc (Interface Limpa) */
-  --grey-50: #f8fafc;
-  --grey-100: #f1f5f9;
-  --grey-200: #e2e8f0;
-  --grey-300: #cbd5e1;
-  --grey-400: #94a3b8;
-  --grey-500: #64748b;
-  --grey-600: #475569;
-  --grey-700: #334155;
-  --grey-800: #1e293b;
-  --grey-900: #0f172a;
+  /* Azul da logo (#38b6ff) */
+  --secondary-100: #e6f6ff;
+  --secondary-200: #bfe7ff;
+  --secondary-300: #8dd4ff;
+  --secondary-400: #5ec4ff;
+  --secondary-500: #38b6ff; /* Accent Color (logo) */
+  --secondary-600: #0a9bf0;
+  --secondary-700: #0077c2; /* Azul para texto sobre fundo branco (contraste) */
+  --secondary-800: #005a94;
+  --secondary-900: #003d66;
+
+  /* Grey Scale - Neutro */
+  --grey-50: #fafafa;
+  --grey-100: #f5f5f5;
+  --grey-200: #e5e5e5;
+  --grey-300: #d4d4d4;
+  --grey-400: #a3a3a3;
+  --grey-500: #737373;
+  --grey-600: #525252;
+  --grey-700: #404040;
+  --grey-800: #262626;
+  --grey-900: #171717;
 
   /* Rest of the colors */
-  --black: #0f172a;
+  --black: #0a0a0a;
   --white: #fff;
   --red-light: #fee2e2;
   --red-dark: #991b1b;
@@ -182,7 +180,7 @@ ul {
 
 .btn-hipster {
   color: var(--primary-500);
-  background: var(--secondary-300);
+  background: var(--secondary-500);
 }
 
 .btn-hipster:hover {
